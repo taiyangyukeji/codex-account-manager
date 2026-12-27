@@ -32,7 +32,7 @@ from tkinter import filedialog, messagebox, simpledialog
 # --------------------------------------------------------------------------- 常量
 
 APP_NAME = "Codex 多账号管理器"
-APP_VERSION = "1.1.0"  # 每次功能更新都要递增（与 README 更新日志、EXE 版本信息保持一致）
+APP_VERSION = "1.1.1"  # 每次功能更新都要递增（与 README 更新日志、EXE 版本信息保持一致）
 
 CODEX_HOME = Path(os.environ.get("CODEX_HOME") or (Path.home() / ".codex"))
 AUTH_PATH = CODEX_HOME / "auth.json"

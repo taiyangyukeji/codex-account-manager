@@ -16,6 +16,10 @@
 | --- | --- |
 | ![添加账号](docs/screenshots/add-account.png) | ![设置](docs/screenshots/settings.png) |
 
+账号管理：邮箱、账号 ID、令牌有效期、存档与使用时间、额度与重置时间
+
+![账号管理](docs/screenshots/account-manage.png)
+
 ## 功能特性
 
 - **多账号存档**：读取 Codex 当前的 `auth.json`，一键存成独立档案
@@ -99,6 +103,7 @@ python bump_version.py --set 2.0.0
 
 更新日志（新版本写最上面）：
 
+- **v1.1.1**：新增「账号管理」界面截图，截图中的邮箱与账号 ID 均为测试数据
 - **v1.1.0**：界面显示版本号（标题栏、头部、设置页），打包 EXE 写入版本信息，新增 `bump_version.py`
 - **v1.0.0**：首个公开版本
 
