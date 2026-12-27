@@ -20,6 +20,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import webbrowser
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -32,7 +33,8 @@ from tkinter import filedialog, messagebox, simpledialog
 # --------------------------------------------------------------------------- 常量
 
 APP_NAME = "Codex 多账号管理器"
-APP_VERSION = "1.1.1"  # 每次功能更新都要递增（与 README 更新日志、EXE 版本信息保持一致）
+APP_VERSION = "1.2.0"  # 每次功能更新都要递增（与 README 更新日志、EXE 版本信息保持一致）
+PROJECT_URL = "https://github.com/taiyangyukeji/codex-account-manager"
 
 CODEX_HOME = Path(os.environ.get("CODEX_HOME") or (Path.home() / ".codex"))
 AUTH_PATH = CODEX_HOME / "auth.json"
@@ -99,6 +101,14 @@ FONT_CHIP = ("Microsoft YaHei UI", 8, "bold")
 
 def now_iso() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def open_url(url: str) -> None:
+    """调用系统默认浏览器打开链接。"""
+    try:
+        webbrowser.open(url, new=2)
+    except Exception:
+        pass
 
 
 def iso_to_epoch(value: str) -> float:
@@ -1416,8 +1426,22 @@ class App(tk.Tk):
         refresh_btn.pack(side="left", padx=(8, 0))
         self.buttons = [add_btn, launch_btn, refresh_btn]
 
-        self.status = tk.Label(self, text="", bg=C_BG, fg=C_FAINT, font=FONT_TINY, anchor="w")
-        self.status.pack(fill="x", padx=22, pady=(0, 12))
+        bottom = tk.Frame(self, bg=C_BG)
+        bottom.pack(fill="x", padx=22, pady=(0, 12))
+        self.status = tk.Label(bottom, text="", bg=C_BG, fg=C_FAINT, font=FONT_TINY, anchor="w")
+        self.status.pack(side="left", fill="x", expand=True)
+        self.link = tk.Label(
+            bottom,
+            text="GitHub 源码",
+            bg=C_BG,
+            fg=C_MUTED,
+            font=("Microsoft YaHei UI", 8, "underline"),
+            cursor="hand2",
+        )
+        self.link.pack(side="right", padx=(12, 0))
+        self.link.bind("<Button-1>", lambda _e: open_url(PROJECT_URL))
+        self.link.bind("<Enter>", lambda _e: self.link.configure(fg=C_ACCENT))
+        self.link.bind("<Leave>", lambda _e: self.link.configure(fg=C_MUTED))
 
         self.bind("<F5>", lambda _e: self.refresh_status())
         self.bind("<Escape>", lambda _e: self.set_status(""))
