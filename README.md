@@ -77,11 +77,37 @@ python build_exe.py
 - 本工具不与任何第三方服务器通信，唯一的网络请求是发往 `auth.openai.com` 的令牌续期与发往 `chatgpt.com/backend-api/wham/usage` 的额度查询
 - 本工具仅在本机读写文件，不修改、也不代理 Codex 自身的流量
 
+## 版本与更新日志
+
+版本号定义在 `codex_account_manager.py` 的 `APP_VERSION`，标题栏、界面头部、设置页与打包出的 EXE 文件属性中都显示同一个版本号。
+
+**每次改动都要递增版本号**，采用语义化版本 `主版本.次版本.修订号`：
+
+| 改动类型 | 递增规则 | 示例 |
+| --- | --- | --- |
+| 修复、文案、界面微调 | 修订号 +1 | `1.1.0` → `1.1.1` |
+| 新增功能 | 次版本号 +1，修订号清零 | `1.0.x` → `1.1.0` |
+| 不兼容的大改版 | 主版本号 +1 | `1.x` → `2.0.0` |
+
+递增版本号（会直接改写源码里的 `APP_VERSION`）：
+
+```bash
+python bump_version.py          # 修订号 +1
+python bump_version.py minor    # 次版本号 +1
+python bump_version.py --set 2.0.0
+```
+
+更新日志（新版本写最上面）：
+
+- **v1.1.0**：界面显示版本号（标题栏、头部、设置页），打包 EXE 写入版本信息，新增 `bump_version.py`
+- **v1.0.0**：首个公开版本
+
 ## 项目结构
 
 ```
-codex_account_manager.py   # 全部逻辑与界面（单文件）
-build_exe.py               # PyInstaller 打包脚本
+codex_account_manager.py   # 全部逻辑与界面（单文件，APP_VERSION 在此）
+build_exe.py               # PyInstaller 打包脚本（自动写入 EXE 版本信息）
+bump_version.py            # 递增 APP_VERSION 的小工具
 app.ico                    # 应用图标
 ```
 

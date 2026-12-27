@@ -32,7 +32,7 @@ from tkinter import filedialog, messagebox, simpledialog
 # --------------------------------------------------------------------------- 常量
 
 APP_NAME = "Codex 多账号管理器"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"  # 每次功能更新都要递增（与 README 更新日志、EXE 版本信息保持一致）
 
 CODEX_HOME = Path(os.environ.get("CODEX_HOME") or (Path.home() / ".codex"))
 AUTH_PATH = CODEX_HOME / "auth.json"
@@ -1169,6 +1169,10 @@ class SettingsDialog(Dialog):
 
         FlatButton(self, "打开数据目录", self._open_dir, kind="bare").pack(anchor="w", padx=16, pady=(14, 0))
 
+        tk.Label(self, text=f"当前版本 v{APP_VERSION}", bg=C_BG, fg=C_FAINT, font=FONT_TINY).pack(
+            anchor="w", padx=22, pady=(10, 0)
+        )
+
         footer = tk.Frame(self, bg=C_BG)
         footer.pack(fill="x", padx=22, pady=14, side="bottom")
         FlatButton(footer, "保存", self._save, kind="primary").pack(side="right")
@@ -1342,7 +1346,7 @@ class LoginDialog(Dialog):
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title(APP_NAME)
+        self.title(f"{APP_NAME} v{APP_VERSION}")
         self.configure(bg=C_BG)
         self.minsize(540, 460)
 
@@ -1395,6 +1399,9 @@ class App(tk.Tk):
         self.subtitle.pack(anchor="w", pady=(4, 0))
         settings_btn = FlatButton(header, "设置", self.open_settings, kind="bare")
         settings_btn.pack(side="right", anchor="n")
+        tk.Label(header, text=f"v{APP_VERSION}", bg=C_BG, fg=C_FAINT, font=FONT_TINY).pack(
+            side="right", anchor="n", padx=(0, 10), pady=(6, 0)
+        )
 
         self.list_area = ScrollArea(self, C_BG)
         self.list_area.pack(fill="both", expand=True, padx=16, pady=(8, 4))
